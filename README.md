@@ -1,22 +1,42 @@
-DailyPulse
-Educational repo offered as material in the course Kotlin Multiplatform Masterclass. The course aims to teach the state-of-art KMP development.
+# DailyPulse
 
-Daily Pulse includes a native Android and a native iOS apps, where the business logic and inftrastructure is shared in a KMP module.
+DailyPulse is a Kotlin Multiplatform (KMP) sample application built as part of my learning journey in Kotlin Multiplatform and Compose Multiplatform.
 
-Daily Pulse is using the news API to fetch, cache and display the top US business articles. It also contains a screen to diaply the list of news sources we use to fetch the articles from. Finally, it contains third screen to display informartion regarding the user's device.
+This project is created while following a Udemy course by Petros and is intended for educational purposes to practice modern cross-platform application development.
 
-Tech Stack
-It is a prototype app based on the following technologies and patterns:
+## 🚀 Technologies
 
-Clean Architecture
-MVI
-Ktor
-SQL Delight
-Koin
-Jetpack Compose
-Swift UI
-How to use
-Switch between the branches 1 to 10 to checkout from a more initial to a more advanced state of the application.
+- Kotlin Multiplatform
+- Compose Multiplatform
+- Clean Architecture
+- MVVM
+- Koin
+- Ktor
+- Coroutines
+- Flow
+- Serialization
 
-Architectural diagram
-The UI/Framework layers reside in the native apps, while everything from the View Model up to Data layer is in the common KMP module.
+## 📱 Platforms
+
+- Android
+- iOS
+
+## 🎯 Purpose
+
+The goal of this project is to learn:
+
+- Kotlin Multiplatform architecture
+- Shared business logic
+- Dependency Injection
+- Networking
+- Local data storage
+- State management
+- Best development practices
+
+## 📚 Learning Note
+
+This repository contains my own implementation while following the Udemy course by Petros. It is maintained for learning, experimentation, and portfolio purposes.
+
+## 📄 License
+
+This project is licensed under the MIT License.
