@@ -12,6 +12,7 @@ kotlin {
     }
 }
 dependencies {
+    implementation(libs.androidx.material3)
     implementation(projects.sharedUI)
 
     implementation(libs.androidx.activity.compose)
