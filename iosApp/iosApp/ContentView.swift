@@ -2,9 +2,26 @@ import SwiftUI
 import SharedLogic
 
 struct ContentView: View {
-
+@State private var shouldOpenAbout = false
     var body: some View{
-        AboutDeviceScreen()
+        NavigationStack{
+            ArticlesScreen()
+                .toolbar{
+                    ToolbarItem{
+                        Button{
+                            shouldOpenAbout = true
+                        } label: {
+                            Label("About", systemImage: "info.circle")
+                                .labelStyle(.titleAndIcon)
+                        }
+                        .fullScreenCover(isPresented: $shouldOpenAbout){
+                            AboutDeviceScreen()
+                        }
+                    }
+                }
+
+        }
+        
     }
 
 }

@@ -12,13 +12,14 @@ kotlin {
     }
 }
 dependencies {
-    implementation(libs.androidx.material3)
+    implementation(libs.compose.material3)
     implementation(projects.sharedUI)
-
     implementation(libs.androidx.activity.compose)
-
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
+    implementation(libs.coil.compose)
+    implementation(libs.compose.ui)
+    implementation(libs.androidx.navigation.compose)
 }
 
 android {
