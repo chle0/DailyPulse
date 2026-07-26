@@ -20,6 +20,8 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.compose.ui)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.koin.androidx.compose)
+    implementation(libs.koin.android)
 }
 
 android {

@@ -10,12 +10,13 @@ import com.ahmad.raza.dailypulse.components.AppBar
 import com.ahmad.raza.dailypulse.components.ArticlesListView
 import com.ahmad.raza.dailypulse.components.ErrorMessage
 import com.ahmad.raza.dailypulse.components.Loader
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun ArticlesScreen(
-    onAboutButtonClick: () -> Unit,
-    articlesViewModel: ArticlesViewModel
+    onAboutButtonClick: () -> Unit
 ) {
+    val articlesViewModel: ArticlesViewModel = koinViewModel()
     val articlesState = articlesViewModel.articlesState.collectAsState()
 
     Column {

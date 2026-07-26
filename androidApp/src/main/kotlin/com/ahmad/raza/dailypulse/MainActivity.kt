@@ -18,7 +18,6 @@ import com.ahmad.raza.dailypulse.screens.ArticlesScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        val articlesViewModel: ArticlesViewModel by viewModels()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         Platform().logSystemInfo()
@@ -28,7 +27,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    AppNavigation(articlesViewModel = articlesViewModel)
+                    AppNavigation()
                 }
             }
         }

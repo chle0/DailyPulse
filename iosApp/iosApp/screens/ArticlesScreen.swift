@@ -13,7 +13,7 @@ extension ArticlesScreen {
     @MainActor
     class ArticlesViewModelWrapper: ObservableObject {
 
-        private let viewModel = ArticlesViewModel()
+        private let viewModel = ArticlesInjector().articlesViewModel
 
         @Published var articlesState: ArticlesState
 

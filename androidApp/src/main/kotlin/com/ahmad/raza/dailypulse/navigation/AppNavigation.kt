@@ -9,12 +9,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.ahmad.raza.dailypulse.articles.ArticlesViewModel
 import com.ahmad.raza.dailypulse.screens.AboutDeviceScreen
 import com.ahmad.raza.dailypulse.screens.ArticlesScreen
 
 @Composable
-fun AppNavigation(articlesViewModel: ArticlesViewModel) {
+fun AppNavigation() {
     val navController = rememberNavController()
 
     Scaffold {
@@ -22,8 +21,7 @@ fun AppNavigation(articlesViewModel: ArticlesViewModel) {
             navController = navController,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(it),
-            articlesViewModel
+                .padding(it)
         )
     }
 }
@@ -31,8 +29,7 @@ fun AppNavigation(articlesViewModel: ArticlesViewModel) {
 @Composable
 fun AppNavHost(
     navController: NavHostController,
-    modifier: Modifier = Modifier,
-    articlesViewModel: ArticlesViewModel
+    modifier: Modifier = Modifier
 ) {
     NavHost(
         navController = navController,
@@ -43,8 +40,7 @@ fun AppNavHost(
             ArticlesScreen(
                 onAboutButtonClick = {
                     navController.navigate(Screen.ABOUT_DEVICE.route)
-                },
-                articlesViewModel = articlesViewModel
+                }
             )
         }
         composable(Screen.ABOUT_DEVICE.route) {
