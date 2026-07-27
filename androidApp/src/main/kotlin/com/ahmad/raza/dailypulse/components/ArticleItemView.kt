@@ -15,11 +15,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.ahmad.raza.dailypulse.articles.Article
+import com.ahmad.raza.dailypulse.articles.NewsArticle
 
 @Composable
 fun ArticleItemView(
-    article: Article
+    newsArticle: NewsArticle
 ) {
     Column(
         modifier = Modifier
@@ -27,17 +27,17 @@ fun ArticleItemView(
             .padding(16.dp)
     ) {
         AsyncImage(
-            model = article.imageUrl, contentDescription = null
+            model = newsArticle.imageUrl, contentDescription = null
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = article.title, style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp)
+            text = newsArticle.title, style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp)
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = article.desc)
+        Text(text = newsArticle.desc)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = article.date,
+            text = newsArticle.date,
             style = TextStyle
                 (color = Color.Gray),
             modifier = Modifier.align(Alignment.End)

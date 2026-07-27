@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
+    alias(libs.plugins.sqlDelight)
     kotlin("plugin.serialization") version "1.9.20"
 }
 
@@ -33,6 +34,14 @@ kotlin {
         }
     }
 
+    sqldelight {
+        databases {
+            create(name = "DailyPulseDatabase") {
+                packageName.set("ahmad.raza.dailypulse.db")
+            }
+        }
+    }
+
     sourceSets {
         commonMain.dependencies {
             // put your Multiplatform dependencies here
@@ -42,15 +51,18 @@ kotlin {
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.kotlinx.datetime)
             implementation(libs.koin.core)
+            implementation(libs.sql.coroutines.extensions)
         }
 
         androidMain.dependencies {
             implementation(libs.androidx.lifecycle.viewmodel.ktx)
             implementation(libs.ktor.client.android)
+            implementation(libs.sql.android.driver)
         }
 
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
+            implementation(libs.sql.native.driver)
         }
 
         commonTest.dependencies {

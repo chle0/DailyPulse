@@ -14,6 +14,10 @@ extension ArticlesScreen {
     class ArticlesViewModelWrapper: ObservableObject {
 
         private let viewModel = ArticlesInjector().articlesViewModel
+        
+        func refresh() {
+                viewModel.refresh()
+            }
 
         @Published var articlesState: ArticlesState
 
@@ -54,10 +58,12 @@ struct ArticlesScreen: View {
             } else {
                 ScrollView {
                     LazyVStack(spacing: 10) {
-                        ForEach(viewModel.articlesState.articles, id: \.self) { article in
+                        ForEach(viewModel.articlesState.newsArticles, id: \.self) { article in
                             ArticleItemView(article: article)
                         }
                     }
+                }.refreshable {
+                    viewModel.refresh()
                 }
             }
 

@@ -21,11 +21,8 @@ fun ArticlesScreen(
 
     Column {
         AppBar(onAboutButtonClick)
-        if (articlesState.value.loading) {
-            Loader()
-        }
-        if (articlesState.value.articles.isNotEmpty()) {
-            ArticlesListView(articlesState.value.articles)
+        if (articlesState.value.newsArticles.isNotEmpty()) {
+            ArticlesListView(articlesViewModel)
         }
 
         if (articlesState.value.error != null) {

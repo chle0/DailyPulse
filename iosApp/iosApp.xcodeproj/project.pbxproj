@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FA9EFA5A301785C400F380D9 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = FA9EFA59301785C400F380D9 /* libsqlite3.tbd */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		7000429D632458E6D32C4CA6 /* DailyPulse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DailyPulse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA9EFA59301785C400F380D9 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -41,6 +46,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA9EFA5A301785C400F380D9 /* libsqlite3.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -60,8 +66,17 @@
 			children = (
 				AAF57FC94F30B687B99950AD /* Configuration */,
 				F05FB36378FF13538A4AEE2F /* iosApp */,
+				FA9EFA58301785C400F380D9 /* Frameworks */,
 				41F27AEFDA517DC7B3476527 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		FA9EFA58301785C400F380D9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FA9EFA59301785C400F380D9 /* libsqlite3.tbd */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

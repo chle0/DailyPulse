@@ -3,21 +3,36 @@ package com.ahmad.raza.dailypulse.components
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import com.ahmad.raza.dailypulse.articles.Article
+import com.ahmad.raza.dailypulse.articles.ArticlesViewModel
+import com.google.accompanist.swiperefresh.SwipeRefresh
+import com.google.accompanist.swiperefresh.SwipeRefreshState
 
 @Composable
 fun ArticlesListView(
-    articles: List<Article>
+    viewModel: ArticlesViewModel
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        items(articles) { article ->
-            ArticleItemView(article = article)
 
+    val state by viewModel.articlesState.collectAsState()
+
+    PullToRefreshBox(
+        isRefreshing = state.isRefreshing,
+        onRefresh = {
+            viewModel.refresh()
+        }
+    ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            items(state.newsArticles) { article ->
+                ArticleItemView(article)
+            }
         }
     }
+
 
 }
