@@ -1,4 +1,4 @@
-package com.ahmad.raza.dailypulse.articles
+package com.ahmad.raza.dailypulse.articles.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

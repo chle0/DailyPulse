@@ -15,7 +15,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.ahmad.raza.dailypulse.articles.NewsArticle
+import com.ahmad.raza.dailypulse.articles.domain.NewsArticle
+import com.ahmad.raza.dailypulse.sources.domain.Source
 
 @Composable
 fun ArticleItemView(
@@ -31,7 +32,8 @@ fun ArticleItemView(
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = newsArticle.title, style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp)
+            text = newsArticle.title,
+            style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp)
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = newsArticle.desc)
@@ -46,3 +48,29 @@ fun ArticleItemView(
     }
 
 }
+
+@Composable
+fun SourceItemView(source: Source) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = source.name,
+            style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 22.sp)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(text = source.desc)
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = source.origin,
+            style = TextStyle(color = Color.Gray),
+            modifier = Modifier.align(Alignment.End)
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+    }
+}
+

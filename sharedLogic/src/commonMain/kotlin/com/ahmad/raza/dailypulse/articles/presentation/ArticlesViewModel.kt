@@ -1,6 +1,7 @@
-package com.ahmad.raza.dailypulse.articles
+package com.ahmad.raza.dailypulse.articles.presentation
 
 import com.ahmad.raza.dailypulse.BaseViewModel
+import com.ahmad.raza.dailypulse.articles.domain.ArticlesUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

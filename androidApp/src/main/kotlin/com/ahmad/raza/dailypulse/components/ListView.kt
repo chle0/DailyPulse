@@ -8,9 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import com.ahmad.raza.dailypulse.articles.ArticlesViewModel
-import com.google.accompanist.swiperefresh.SwipeRefresh
-import com.google.accompanist.swiperefresh.SwipeRefreshState
+import com.ahmad.raza.dailypulse.articles.presentation.ArticlesViewModel
+import com.ahmad.raza.dailypulse.sources.presentation.SourcesViewModel
 
 @Composable
 fun ArticlesListView(
@@ -20,11 +19,9 @@ fun ArticlesListView(
     val state by viewModel.articlesState.collectAsState()
 
     PullToRefreshBox(
-        isRefreshing = state.isRefreshing,
-        onRefresh = {
+        isRefreshing = state.isRefreshing, onRefresh = {
             viewModel.refresh()
-        }
-    ) {
+        }) {
         LazyColumn(
             modifier = Modifier.fillMaxSize()
         ) {
@@ -34,5 +31,17 @@ fun ArticlesListView(
         }
     }
 
+
+}
+
+@Composable
+fun SourcesListView(viewModel: SourcesViewModel) {
+    val sourceState by viewModel.sourcesState.collectAsState()
+
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        items(sourceState.sources) { source ->
+            SourceItemView(source = source)
+        }
+    }
 
 }

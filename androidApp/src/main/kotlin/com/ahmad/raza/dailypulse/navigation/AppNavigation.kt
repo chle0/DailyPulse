@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.ahmad.raza.dailypulse.screens.AboutDeviceScreen
 import com.ahmad.raza.dailypulse.screens.ArticlesScreen
+import com.ahmad.raza.dailypulse.screens.SourcesScreen
 
 @Composable
 fun AppNavigation() {
@@ -18,8 +19,7 @@ fun AppNavigation() {
 
     Scaffold {
         AppNavHost(
-            navController = navController,
-            modifier = Modifier
+            navController = navController, modifier = Modifier
                 .fillMaxSize()
                 .padding(it)
         )
@@ -28,25 +28,25 @@ fun AppNavigation() {
 
 @Composable
 fun AppNavHost(
-    navController: NavHostController,
-    modifier: Modifier = Modifier
+    navController: NavHostController, modifier: Modifier = Modifier
 ) {
     NavHost(
-        navController = navController,
-        startDestination = Screen.ARTICLES.route,
-        modifier = modifier
+        navController = navController, startDestination = Screen.ARTICLES.route, modifier = modifier
     ) {
         composable(Screen.ARTICLES.route) {
-            ArticlesScreen(
-                onAboutButtonClick = {
-                    navController.navigate(Screen.ABOUT_DEVICE.route)
-                }
-            )
+            ArticlesScreen(onAboutButtonClick = {
+                navController.navigate(Screen.ABOUT_DEVICE.route)
+            }, onSourcesButtonClick = { navController.navigate(Screen.SOURCES.route) })
         }
+
+        composable(Screen.SOURCES.route) {
+            SourcesScreen(
+                onBackButtonClick = { navController.popBackStack() })
+        }
+
         composable(Screen.ABOUT_DEVICE.route) {
             AboutDeviceScreen(
-                onBackButtonClick = { navController.popBackStack() }
-            )
+                onBackButtonClick = { navController.popBackStack() })
         }
     }
 }

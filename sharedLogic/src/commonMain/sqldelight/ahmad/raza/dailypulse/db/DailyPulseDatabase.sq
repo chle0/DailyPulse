@@ -13,3 +13,21 @@ SELECT Article.* FROM Article;
 
 removeAllArticles:
 DELETE FROM Article;
+
+CREATE TABLE Source(
+   id TEXT NOT NULL,
+   name TEXT NOT NULL,
+   description TEXT NOT NULL,
+   language TEXT NOT NULL,
+   country TEXT NOT NULL
+);
+
+insertSources:
+INSERT INTO Source(id,name,description,language,country) VALUES (?,?,?,?,?);
+
+selectAllSources:
+SELECT Source.* FROM Source;
+
+removeAllSources:
+DELETE FROM Source;
+

@@ -12,11 +12,19 @@ import com.ahmad.raza.dailypulse.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBar(
-    onAboutButtonClick: () -> Unit
+    onAboutButtonClick: () -> Unit,
+    onSourcesButtonClick: () -> Unit
 ) {
     TopAppBar(
         title = { Text(text = "Articles") },
         actions = {
+            IconButton(onClick = onSourcesButtonClick) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_sources),
+                    contentDescription = "Sources Button",
+                )
+            }
+
             IconButton(onClick = onAboutButtonClick) {
                 Icon(
                     painter = painterResource(R.drawable.ic_info),

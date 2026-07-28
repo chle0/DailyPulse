@@ -1,4 +1,6 @@
-package com.ahmad.raza.dailypulse.articles
+package com.ahmad.raza.dailypulse.articles.presentation
+
+import com.ahmad.raza.dailypulse.articles.domain.NewsArticle
 
 data class ArticlesState(
     val newsArticles: List<NewsArticle> = listOf(),

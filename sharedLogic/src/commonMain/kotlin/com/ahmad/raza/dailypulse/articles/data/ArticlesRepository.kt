@@ -1,4 +1,4 @@
-package com.ahmad.raza.dailypulse.articles
+package com.ahmad.raza.dailypulse.articles.data
 
 class ArticlesRepository(
     private val articlesDataSource: ArticlesDataSource, private val service: ArticlesService

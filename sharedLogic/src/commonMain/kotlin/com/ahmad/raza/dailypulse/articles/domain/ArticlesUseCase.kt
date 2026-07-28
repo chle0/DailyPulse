@@ -1,5 +1,7 @@
-package com.ahmad.raza.dailypulse.articles
+package com.ahmad.raza.dailypulse.articles.domain
 
+import com.ahmad.raza.dailypulse.articles.data.ArticleRaw
+import com.ahmad.raza.dailypulse.articles.data.ArticlesRepository
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime

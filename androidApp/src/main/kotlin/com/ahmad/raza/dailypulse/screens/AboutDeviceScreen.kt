@@ -20,32 +20,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.ahmad.raza.dailypulse.Platform
 import com.ahmad.raza.dailypulse.R
+import com.ahmad.raza.dailypulse.components.Toolbar
 
 @Composable
 fun AboutDeviceScreen(
     onBackButtonClick: () -> Unit
 ) {
     Column {
-        Toolbar(onBackButtonClick = onBackButtonClick)
+        Toolbar(title = "About Device", onBackButtonClick = onBackButtonClick)
         ContentView()
     }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun Toolbar(onBackButtonClick: () -> Unit) {
-    TopAppBar(
-        title = { Text(text = "About Device") },
-        navigationIcon = {
-            IconButton(onBackButtonClick) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_back),
-                    contentDescription = "Back Button"
-                )
-            }
-        }
-
-    )
 }
 
 @Composable
