@@ -3,8 +3,10 @@ package com.ahmad.raza.dailypulse.articles.presentation
 import com.ahmad.raza.dailypulse.BaseViewModel
 import com.ahmad.raza.dailypulse.articles.domain.ArticlesUseCase
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 
 class ArticlesViewModel(
@@ -15,6 +17,31 @@ class ArticlesViewModel(
         MutableStateFlow(ArticlesState(loading = true))
     val articlesState: StateFlow<ArticlesState>
         get() = _articlesState
+
+    private val _navigation =
+        MutableSharedFlow<ArticlesNavigationEffect>()
+
+    val navigation =
+        _navigation.asSharedFlow()
+
+    fun onSourcesClicked() {
+
+        scope.launch {
+            _navigation.emit(
+                ArticlesNavigationEffect.OpenSources
+            )
+        }
+    }
+
+    fun onAboutClicked() {
+
+        scope.launch {
+            _navigation.emit(
+                ArticlesNavigationEffect.OpenAboutDevice
+            )
+        }
+    }
+
     private var observingJob: Job? = null
 
     // Concrete-typed getter so Swift can read the current value

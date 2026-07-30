@@ -18,7 +18,7 @@ kotlin {
         }
     }
 
-    androidLibrary {
+    android {
         namespace = "com.ahmad.raza.dailypulse.sharedLogic"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()

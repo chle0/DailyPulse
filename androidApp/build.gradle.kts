@@ -15,14 +15,8 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(projects.sharedUI)
     implementation(libs.androidx.activity.compose)
-    implementation(libs.compose.uiToolingPreview)
-    debugImplementation(libs.compose.uiTooling)
-    implementation(libs.coil.compose)
     implementation(libs.compose.ui)
-    implementation(libs.androidx.navigation.compose)
-    implementation(libs.koin.androidx.compose)
     implementation(libs.koin.android)
-    implementation(libs.accompanist.swiperefresh)
 }
 
 android {
