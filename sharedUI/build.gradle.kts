@@ -20,6 +20,7 @@ kotlin {
         }
     }
 
+    jvm("desktop")
 
     android {
         namespace = "com.ahmad.raza.dailypulse.sharedUI"
@@ -38,12 +39,22 @@ kotlin {
     }
 
     sourceSets {
+
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
         }
+
         iosMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
         }
+
+        val desktopMain = getByName("desktopMain") {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+                implementation(libs.compose.uiToolingPreview)
+            }
+        }
+
         commonMain.dependencies {
             api(projects.sharedLogic)
             implementation(libs.compose.runtime)

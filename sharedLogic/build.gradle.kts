@@ -34,6 +34,8 @@ kotlin {
         }
     }
 
+    jvm("desktop")
+
     sqldelight {
         databases {
             create(name = "DailyPulseDatabase") {
@@ -43,6 +45,10 @@ kotlin {
     }
 
     sourceSets {
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+
         commonMain.dependencies {
             // put your Multiplatform dependencies here
             implementation(libs.kotlinx.coroutines.core)
@@ -65,8 +71,12 @@ kotlin {
             implementation(libs.sql.native.driver)
         }
 
-        commonTest.dependencies {
-            implementation(libs.kotlin.test)
+        val desktopMain = getByName("desktopMain") {
+            dependencies {
+                implementation(libs.ktor.client.cio)
+                implementation(libs.sql.desktop.driver)
+            }
         }
+
     }
 }
