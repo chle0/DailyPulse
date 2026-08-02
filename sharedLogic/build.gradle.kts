@@ -1,4 +1,8 @@
+@file:OptIn(ExperimentalWasmDsl::class)
+
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -35,6 +39,11 @@ kotlin {
     }
 
     jvm("desktop")
+
+    wasmJs {
+        binaries.executable()
+        browser()
+    }
 
     sqldelight {
         databases {
@@ -75,6 +84,12 @@ kotlin {
             dependencies {
                 implementation(libs.ktor.client.cio)
                 implementation(libs.sql.desktop.driver)
+            }
+        }
+
+        val jsMain = getByName("wasmJsMain") {
+            dependencies {
+                implementation(libs.ktor.client.js)
             }
         }
 

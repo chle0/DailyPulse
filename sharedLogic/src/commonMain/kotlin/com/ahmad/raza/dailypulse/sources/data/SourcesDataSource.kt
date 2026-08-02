@@ -2,10 +2,11 @@ package com.ahmad.raza.dailypulse.sources.data
 
 import ahmad.raza.dailypulse.db.DailyPulseDatabase
 
-class SourcesDataSource(private val database: DailyPulseDatabase) {
+class SourcesDataSource(private val database: DailyPulseDatabase?) {
 
     fun getAllSources(): List<SourceRaw> =
-        database.dailyPulseDatabaseQueries.selectAllSources(::mapSource).executeAsList()
+        database?.dailyPulseDatabaseQueries?.selectAllSources(::mapSource)?.executeAsList()
+            ?: emptyList()
 
     private fun mapSource(
         id: String, name: String, description: String, language: String, country: String
@@ -15,10 +16,10 @@ class SourcesDataSource(private val database: DailyPulseDatabase) {
         )
     }
 
-    fun clearSources() = database.dailyPulseDatabaseQueries.removeAllSources()
+    fun clearSources() = database?.dailyPulseDatabaseQueries?.removeAllSources()
 
     internal fun createSources(sources: List<SourceRaw>) {
-        database.dailyPulseDatabaseQueries.transaction {
+        database?.dailyPulseDatabaseQueries?.transaction {
             sources.forEach { source ->
                 insertSource(source)
             }
@@ -26,7 +27,7 @@ class SourcesDataSource(private val database: DailyPulseDatabase) {
     }
 
     private fun insertSource(source: SourceRaw) {
-        database.dailyPulseDatabaseQueries.insertSources(
+        database?.dailyPulseDatabaseQueries?.insertSources(
             id = source.id,
             name = source.name,
             description = source.description,

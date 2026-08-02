@@ -1,3 +1,6 @@
+@file:OptIn(ExperimentalWasmDsl::class)
+
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -21,6 +24,11 @@ kotlin {
     }
 
     jvm("desktop")
+
+    wasmJs {
+        binaries.executable()
+        browser()
+    }
 
     android {
         namespace = "com.ahmad.raza.dailypulse.sharedUI"
@@ -52,6 +60,12 @@ kotlin {
             dependencies {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.compose.uiToolingPreview)
+            }
+        }
+
+        val jsMain = getByName("wasmJsMain") {
+            dependencies {
+
             }
         }
 

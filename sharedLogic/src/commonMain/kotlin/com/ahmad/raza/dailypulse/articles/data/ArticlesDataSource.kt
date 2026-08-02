@@ -2,13 +2,14 @@ package com.ahmad.raza.dailypulse.articles.data
 
 import ahmad.raza.dailypulse.db.DailyPulseDatabase
 
-class ArticlesDataSource(private val database: DailyPulseDatabase) {
+class ArticlesDataSource(private val database: DailyPulseDatabase?) {
 
     fun getAllArticles(): List<ArticleRaw> =
-        database.dailyPulseDatabaseQueries.selectAllArticles(::mapToArticleRaw).executeAsList()
+        database?.dailyPulseDatabaseQueries?.selectAllArticles(::mapToArticleRaw)?.executeAsList()
+            ?: emptyList()
 
     fun insertArticles(articles: List<ArticleRaw>) {
-        database.dailyPulseDatabaseQueries.transaction {
+        database?.dailyPulseDatabaseQueries?.transaction {
             articles.forEach { articleRaw ->
                 insertArticle(articleRaw)
             }
@@ -16,7 +17,7 @@ class ArticlesDataSource(private val database: DailyPulseDatabase) {
     }
 
     fun insertArticle(articleRaw: ArticleRaw) {
-        database.dailyPulseDatabaseQueries.insertArticle(
+        database?.dailyPulseDatabaseQueries?.insertArticle(
             articleRaw.title,
             articleRaw.desc,
             articleRaw.date,
@@ -24,7 +25,7 @@ class ArticlesDataSource(private val database: DailyPulseDatabase) {
         )
     }
 
-    fun clearArticles() = database.dailyPulseDatabaseQueries.removeAllArticles()
+    fun clearArticles() = database?.dailyPulseDatabaseQueries?.removeAllArticles()
 
     private fun mapToArticleRaw(
         title: String, desc: String?, date: String, url: String?
